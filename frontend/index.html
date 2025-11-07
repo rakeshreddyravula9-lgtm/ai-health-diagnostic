@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Health Diagnostic System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏥 AI Health Diagnostic System</h1>
+            <p>Your Personal Health Assessment Tool</p>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="symptom">Symptom Checker</button>
+            <button class="tab-btn" data-tab="diabetes">Diabetes Risk</button>
+            <button class="tab-btn" data-tab="heart">Heart Risk</button>
+            <button class="tab-btn" data-tab="bmi">BMI Calculator</button>
+        </nav>
+
+        <main>
+            <!-- Symptom Checker Tab -->
+            <div id="symptom-tab" class="tab-content active">
+                <div class="card">
+                    <h2>🔍 Symptom Checker</h2>
+                    <p class="subtitle">Select your symptoms to get possible diagnoses</p>
+                    
+                    <div class="symptom-selector">
+                        <h3>Common Symptoms</h3>
+                        <div id="symptomList" class="symptom-grid">
+                            <!-- Dynamically populated -->
+                        </div>
+                        
+                        <div class="custom-symptom">
+                            <input type="text" id="customSymptom" placeholder="Add custom symptom">
+                            <button class="btn btn-secondary" onclick="addCustomSymptom()">Add</button>
+                        </div>
+                    </div>
+
+                    <div class="selected-symptoms" id="selectedSymptoms">
+                        <h3>Selected Symptoms (0)</h3>
+                        <div id="selectedList" class="selected-list"></div>
+                    </div>
+
+                    <button class="btn btn-primary btn-large" id="analyzeSymptoms">Analyze Symptoms</button>
+                    
+                    <div id="symptomResults" class="results-section" style="display: none;"></div>
+                </div>
+            </div>
+
+            <!-- Diabetes Risk Tab -->
+            <div id="diabetes-tab" class="tab-content">
+                <div class="card">
+                    <h2>🩺 Diabetes Risk Assessment</h2>
+                    <p class="subtitle">Calculate your risk of developing diabetes</p>
+                    
+                    <form id="diabetesForm" class="health-form">
+                        <div class="form-group">
+                            <label>Age</label>
+                            <input type="number" name="age" required min="1" max="120">
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Weight (kg)</label>
+                                <input type="number" name="weight" required min="1" step="0.1">
+                            </div>
+                            <div class="form-group">
+                                <label>Height (cm)</label>
+                                <input type="number" name="height" required min="1" step="0.1">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Fasting Blood Glucose (mg/dL)</label>
+                            <input type="number" name="glucose" required min="0" step="0.1">
+                            <small>Normal: 70-100 mg/dL</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Blood Pressure (systolic)</label>
+                            <input type="number" name="blood_pressure" required min="0">
+                            <small>Normal: Below 120 mmHg</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Insulin Level (μU/mL)</label>
+                            <input type="number" name="insulin" required min="0" step="0.1">
+                            <small>Normal: 2.6-24.9 μU/mL</small>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-large">Calculate Diabetes Risk</button>
+                    </form>
+                    
+                    <div id="diabetesResults" class="results-section" style="display: none;"></div>
+                </div>
+            </div>
+
+            <!-- Heart Risk Tab -->
+            <div id="heart-tab" class="tab-content">
+                <div class="card">
+                    <h2>❤️ Heart Disease Risk Assessment</h2>
+                    <p class="subtitle">Evaluate your cardiovascular health risk</p>
+                    
+                    <form id="heartForm" class="health-form">
+                        <div class="form-group">
+                            <label>Age</label>
+                            <input type="number" name="age" required min="1" max="120">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Total Cholesterol (mg/dL)</label>
+                            <input type="number" name="cholesterol" required min="0">
+                            <small>Desirable: Below 200 mg/dL</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Blood Pressure (systolic)</label>
+                            <input type="number" name="blood_pressure" required min="0">
+                            <small>Normal: Below 120 mmHg</small>
+                        </div>
+                        
+                        <div class="form-group checkbox-group">
+                            <label>
+                                <input type="checkbox" name="smoking">
+                                Do you smoke?
+                            </label>
+                        </div>
+                        
+                        <div class="form-group checkbox-group">
+                            <label>
+                                <input type="checkbox" name="exercise" checked>
+                                Do you exercise regularly? (3+ times/week)
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-large">Calculate Heart Risk</button>
+                    </form>
+                    
+                    <div id="heartResults" class="results-section" style="display: none;"></div>
+                </div>
+            </div>
+
+            <!-- BMI Calculator Tab -->
+            <div id="bmi-tab" class="tab-content">
+                <div class="card">
+                    <h2>⚖️ BMI Calculator</h2>
+                    <p class="subtitle">Calculate your Body Mass Index and health category</p>
+                    
+                    <form id="bmiForm" class="health-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Weight (kg)</label>
+                                <input type="number" name="weight" required min="1" step="0.1">
+                            </div>
+                            <div class="form-group">
+                                <label>Height (cm)</label>
+                                <input type="number" name="height" required min="1" step="0.1">
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-large">Calculate BMI</button>
+                    </form>
+                    
+                    <div id="bmiResults" class="results-section" style="display: none;"></div>
+                    
+                    <div class="bmi-chart">
+                        <h3>BMI Categories</h3>
+                        <div class="bmi-ranges">
+                            <div class="bmi-range underweight">
+                                <span class="range-label">Underweight</span>
+                                <span class="range-value">&lt; 18.5</span>
+                            </div>
+                            <div class="bmi-range normal">
+                                <span class="range-label">Normal</span>
+                                <span class="range-value">18.5 - 24.9</span>
+                            </div>
+                            <div class="bmi-range overweight">
+                                <span class="range-label">Overweight</span>
+                                <span class="range-value">25 - 29.9</span>
+                            </div>
+                            <div class="bmi-range obese">
+                                <span class="range-label">Obese</span>
+                                <span class="range-value">≥ 30</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <div class="disclaimer">
+            <h3>⚠️ Medical Disclaimer</h3>
+            <p>This tool is for informational purposes only and does not constitute medical advice. 
+               Always consult with a qualified healthcare professional for medical diagnosis and treatment.</p>
+        </div>
+
+        <div id="loading" class="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>Analyzing...</p>
+        </div>
+
+        <footer>
+            <p>AI Health Diagnostic System - Powered by Machine Learning</p>
+            <p>© 2025 Rakesh Reddy Ravula</p>
+        </footer>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
